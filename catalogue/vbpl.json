@@ -5222,13 +5222,30 @@
         {
           "id": "5f7ec19c419e8",
           "ten": "Thông tư số 93/2019/TT-BTC"
+        },
+        {
+          "id": "TT-51_2022_TT-BTC",
+          "ten": "Thông tư 51/2022/TT-BTC"
+        },
+        {
+          "id": "TT-84_2024_TT-BTC",
+          "ten": "Thông tư 84/2024/TT-BTC"
+        },
+        {
+          "id": "TT-41_2025_TT-BTC",
+          "ten": "Thông tư 41/2025/TT-BTC"
         }
       ],
-      "bi_thay_boi": [],
+      "bi_thay_boi": [
+        {
+          "id": "TT-130_2025_TT-BTC",
+          "ten": "Thông tư số 130/2025/TT-BTC"
+        }
+      ],
       "hop_nhat_boi": [],
       "ngay_ban_hanh": "21/12/2016",
       "ngay_hieu_luc": "04/02/2017",
-      "ngay_het_han": "",
+      "ngay_het_han": "31/12/2025",
       "noi_ban_hanh": "Bộ tài chính",
       "tag": [
         16
@@ -7024,11 +7041,16 @@
       "hop_nhat_cho": [],
       "huong_dan_boi": [],
       "bi_sua_boi": [],
-      "bi_thay_boi": [],
+      "bi_thay_boi": [
+        {
+          "id": "TT-130_2025_TT-BTC",
+          "ten": "Thông tư số 130/2025/TT-BTC"
+        }
+      ],
       "hop_nhat_boi": [],
       "ngay_ban_hanh": "31/12/2019",
       "ngay_hieu_luc": "14/02/2020",
-      "ngay_het_han": "",
+      "ngay_het_han": "31/12/2025",
       "noi_ban_hanh": "Bộ tài chính",
       "tag": [
         16
@@ -10120,6 +10142,41 @@
       ]
     },
     {
+      "id": "TT-51_2022_TT-BTC",
+      "loai_van_ban": "Thông tư",
+      "tieu_de": "51/2022/TT-BTC",
+      "mo_ta": "Thông tư 51/2022/TT-BTC sửa đổi Thông tư 324/2016/TT-BTC mục lục ngân sách nhà nước",
+      "file_type": "doc",
+      "url": "TT-51_2022_TT-BTC",
+      "huong_dan_cho": [],
+      "sua_doi_cho": [
+        {
+          "id": "5f7ec167bc9c8",
+          "ten": "Thông tư số 324/2016/TT-BTC"
+        }
+      ],
+      "thay_the_cho": [],
+      "hop_nhat_cho": [],
+      "huong_dan_boi": [],
+      "bi_sua_boi": [],
+      "bi_thay_boi": [
+        {
+          "id": "TT-130_2025_TT-BTC",
+          "ten": "Thông tư số 130/2025/TT-BTC"
+        }
+      ],
+      "hop_nhat_boi": [],
+      "ngay_ban_hanh": "11/08/2022",
+      "ngay_hieu_luc": "11/08/2022",
+      "ngay_het_han": "31/12/2025",
+      "noi_ban_hanh": "Bộ tài chính",
+      "tag": [
+        16
+      ],
+      "dmuc": [],
+      "download": []
+    },
+    {
       "id": "ND-91_2022_ND-CP",
       "loai_van_ban": "Nghị định",
       "tieu_de": "91/2022/NĐ-CP",
@@ -10259,6 +10316,41 @@
       "tag": [
         2,
         12
+      ],
+      "dmuc": [],
+      "download": []
+    },
+    {
+      "id": "TT-84_2024_TT-BTC",
+      "loai_van_ban": "Thông tư",
+      "tieu_de": "84/2024/TT-BTC",
+      "mo_ta": "Thông tư 84/2024/TT-BTC sửa đổi Thông tư 324/2016/TT-BTC hệ thống mục lục ngân sách nhà nước",
+      "file_type": "doc",
+      "url": "TT-84_2024_TT-BTC",
+      "huong_dan_cho": [],
+      "sua_doi_cho": [
+        {
+          "id": "5f7ec167bc9c8",
+          "ten": "Thông tư số 324/2016/TT-BTC"
+        }
+      ],
+      "thay_the_cho": [],
+      "hop_nhat_cho": [],
+      "huong_dan_boi": [],
+      "bi_sua_boi": [],
+      "bi_thay_boi": [
+        {
+          "id": "TT-130_2025_TT-BTC",
+          "ten": "Thông tư số 130/2025/TT-BTC"
+        }
+      ],
+      "hop_nhat_boi": [],
+      "ngay_ban_hanh": "26/11/2024",
+      "ngay_hieu_luc": "10/01/2025",
+      "ngay_het_han": "31/12/2025",
+      "noi_ban_hanh": "Bộ tài chính",
+      "tag": [
+        16
       ],
       "dmuc": [],
       "download": []
@@ -10815,6 +10907,41 @@
       "download": []
     },
     {
+      "id": "TT-41_2025_TT-BTC",
+      "loai_van_ban": "Thông tư",
+      "tieu_de": "41/2025/TT-BTC",
+      "mo_ta": "Thông tư 41/2025/TT-BTC sửa đổi Thông tư khai thác Hệ thống thông tin quản lý ngân sách",
+      "file_type": "doc",
+      "url": "TT-41_2025_TT-BTC",
+      "huong_dan_cho": [],
+      "sua_doi_cho": [
+        {
+          "id": "5f7ec167bc9c8",
+          "ten": "Thông tư số 324/2016/TT-BTC"
+        }
+      ],
+      "thay_the_cho": [],
+      "hop_nhat_cho": [],
+      "huong_dan_boi": [],
+      "bi_sua_boi": [
+        {
+          "id": "TT-130_2025_TT-BTC",
+          "ten": "Thông tư số 130/2025/TT-BTC"
+        }
+      ],
+      "bi_thay_boi": [],
+      "hop_nhat_boi": [],
+      "ngay_ban_hanh": "01/07/2025",
+      "ngay_hieu_luc": "01/07/2025",
+      "ngay_het_han": "31/12/2025",
+      "noi_ban_hanh": "Bộ tài chính",
+      "tag": [
+        16
+      ],
+      "dmuc": [],
+      "download": []
+    },
+    {
       "id": "GTGT_181_2025_ND_CP",
       "loai_van_ban": "Nghị định",
       "tieu_de": "181/2025/NĐ-CP",
@@ -11306,6 +11433,62 @@
       "noi_ban_hanh": "Bộ Tài chính",
       "tag": [
         10
+      ],
+      "dmuc": [],
+      "download": []
+    },
+    {
+      "id": "TT-130_2025_TT-BTC",
+      "loai_van_ban": "Thông tư",
+      "tieu_de": "130/2025/TT-BTC",
+      "mo_ta": "Thông tư số 130/2025/TT-BTC Quy định Hệ thống Mục lục ngân sách nhà nước",
+      "file_type": "doc",
+      "url": "TT-130_2025_TT-BTC",
+      "huong_dan_cho": [],
+      "sua_doi_cho": [],
+      "thay_the_cho": [
+        {
+          "id": "5f7ec167bc9c8",
+          "ten": "Thông tư 324/2016/TT-BTC"
+        },
+        {
+          "id": "5f7ec19c419e8",
+          "ten": "Thông tư 93/2019/TT-BTC"
+        },
+        {
+          "id": "TT-51_2022_TT-BTC",
+          "ten": "Thông tư 51/2022/TT-BTC"
+        },
+        {
+          "id": "TT-84_2024_TT-BTC",
+          "ten": "Thông tư 84/2024/TT-BTC"
+        },
+        {
+          "id": "TT-41_2025_TT-BTC",
+          "ten": "Thông tư 41/2025/TT-BTC"
+        }
+      ],
+      "hop_nhat_cho": [],
+      "huong_dan_boi": [],
+      "bi_sua_boi": [
+        {
+          "id": "TT-123_2026_TT-BTC",
+          "ten": "Thông tư 123/2026/TT-BTC"
+        }
+      ],
+      "bi_thay_boi": [],
+      "hop_nhat_boi": [
+        {
+          "id": "VBHN-26-2026-VBHN-TT-BTC",
+          "ten": "Văn bản hợp nhất số 26/2026/VBHN-TT-BTC"
+        }
+      ],
+      "ngay_ban_hanh": "24/12/2025",
+      "ngay_hieu_luc": "01/01/2026",
+      "ngay_het_han": "",
+      "noi_ban_hanh": "Bộ tài chính",
+      "tag": [
+        16
       ],
       "dmuc": [],
       "download": []
@@ -12302,6 +12485,41 @@
       "download": []
     },
     {
+      "id": "TT-123_2026_TT-BTC",
+      "loai_van_ban": "Thông tư",
+      "tieu_de": "123/2026/TT-BTC",
+      "mo_ta": "Thông tư 123/2026/TT-BTC sửa đổi Thông tư 130/2025/TT-BTC quy định Hệ thống Mục lục ngân sách nhà nước",
+      "file_type": "doc",
+      "url": "TT-123_2026_TT-BTC",
+      "huong_dan_cho": [],
+      "sua_doi_cho": [
+        {
+          "id": "TT-130_2025_TT-BTC",
+          "ten": "Thông tư số 130/2025/TT-BTC"
+        }
+      ],
+      "thay_the_cho": [],
+      "hop_nhat_cho": [],
+      "huong_dan_boi": [],
+      "bi_sua_boi": [],
+      "bi_thay_boi": [],
+      "hop_nhat_boi": [
+        {
+          "id": "VBHN-26-2026-VBHN-TT-BTC",
+          "ten": "Văn bản hợp nhất số 26/2026/VBHN-TT-BTC"
+        }
+      ],
+      "ngay_ban_hanh": "21/08/2026",
+      "ngay_hieu_luc": "21/08/2026",
+      "ngay_het_han": "",
+      "noi_ban_hanh": "Bộ tài chính",
+      "tag": [
+        16
+      ],
+      "dmuc": [],
+      "download": []
+    },
+    {
       "id": "NQ-43-2026-QH16",
       "loai_van_ban": "Nghị quyết",
       "tieu_de": "43/2026/QH16",
@@ -12362,6 +12580,40 @@
       "noi_ban_hanh": "Bộ tài chính",
       "tag": [
         4
+      ],
+      "dmuc": [],
+      "download": []
+    },
+    {
+      "id": "VBHN-26-2026-VBHN-TT-BTC",
+      "loai_van_ban": "Văn bản hợp nhất",
+      "tieu_de": "26/2026/VBHN-TT-BTC",
+      "mo_ta": "Văn bản hợp nhất số 26/2026/VBHN-TT-BTC 2026, hợp nhất Thông tư số 130/2025/TT-BTC ngày 24 tháng 12 năm 2025 của Bộ Tài chính quy định Hệ thống Mục lục ngân sách nhà nước",
+      "file_type": "doc",
+      "url": "VBHN-26-2026-VBHN-TT-BTC",
+      "huong_dan_cho": [],
+      "sua_doi_cho": [],
+      "thay_the_cho": [],
+      "hop_nhat_cho": [
+        {
+          "id": "TT-130_2025_TT-BTC",
+          "ten": "Thông tư số 130/2025/TT-BTC"
+        },
+        {
+          "id": "TT-123_2026_TT-BTC",
+          "ten": "Thông tư 123/2026/TT-BTC"
+        }
+      ],
+      "huong_dan_boi": [],
+      "bi_sua_boi": [],
+      "bi_thay_boi": [],
+      "hop_nhat_boi": [],
+      "ngay_ban_hanh": "21/08/2026",
+      "ngay_hieu_luc": "21/08/2026",
+      "ngay_het_han": "",
+      "noi_ban_hanh": "Bộ tài chính",
+      "tag": [
+        16
       ],
       "dmuc": [],
       "download": []
@@ -12506,6 +12758,56 @@
       ],
       "dmuc": [],
       "download": []
+    },
+    {
+      "id": "So_tay_hoan_thue_GTGT-2026",
+      "loai_van_ban": "",
+      "tieu_de": "Sổ tay hoàn thuế 2026",
+      "mo_ta": "Sổ tay hoàn thuế 2026",
+      "file_type": "ard",
+      "url": "So_tay_hoan_thue_GTGT-2026",
+      "huong_dan_cho": [],
+      "sua_doi_cho": [],
+      "thay_the_cho": [],
+      "hop_nhat_cho": [],
+      "huong_dan_boi": [],
+      "bi_sua_boi": [],
+      "bi_thay_boi": [],
+      "hop_nhat_boi": [],
+      "ngay_ban_hanh": "01/01/2026",
+      "ngay_hieu_luc": "",
+      "ngay_het_han": "",
+      "noi_ban_hanh": "Thuế TP Hà Nội",
+      "tag": [
+        28
+      ],
+      "dmuc": [],
+      "download": []
+    },
+    {
+      "id": "So_tay_kkt_CS giao duc_cong_lap_2026",
+      "loai_van_ban": "",
+      "tieu_de": "Sổ tay hướng dẫn đối với cơ sở giáo dục công lập",
+      "mo_ta": "Sổ tay hướng dẫn kê khai, nộp thuế đối với cơ sở giáo dục công lập",
+      "file_type": "ard",
+      "url": "So_tay_kkt_CS giao duc_cong_lap_2026",
+      "huong_dan_cho": [],
+      "sua_doi_cho": [],
+      "thay_the_cho": [],
+      "hop_nhat_cho": [],
+      "huong_dan_boi": [],
+      "bi_sua_boi": [],
+      "bi_thay_boi": [],
+      "hop_nhat_boi": [],
+      "ngay_ban_hanh": "01/01/2026",
+      "ngay_hieu_luc": "",
+      "ngay_het_han": "",
+      "noi_ban_hanh": "Thuế TP Hà Nội",
+      "tag": [
+        28
+      ],
+      "dmuc": [],
+      "download": []
     }
   ],
   "dmuc": [
@@ -12616,6 +12918,10 @@
     {
       "id": 27,
       "ten": "Thuế nhà thầu"
+    },
+    {
+      "id": 28,
+      "ten": "TÀI LIỆU HƯỚNG DẪN"
     }
   ]
 }
