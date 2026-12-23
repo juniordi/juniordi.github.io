@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xem tờ khai xuất nhập khẩu</title>
+<meta name="claude:search" content="Ứng dụng đọc file XML tờ khai hải quan nhập khẩu, xuất khẩu và hiển thị theo mẫu tờ khai thông quan. Người dùng chọn hoặc kéo thả file XML; dữ liệu được xử lý ngay trên trình duyệt.">
+<style>
+:root{--bg:#e8ebef;--ink:#161616;--fg:#161616;--paper:#fff;--line:#222;--soft:#dcdcdc;--head:#efefef;--warn:#8a4b00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181a1e;--fg:#eee;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181a1e;--fg:#eee;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:14px/1.45 "Times New Roman",Tinos,serif}
+.bar{max-width:680px;margin:0 auto 12px;font-family:Arial,sans-serif}
+#msg{white-space:pre-line;color:var(--warn);margin-top:8px}
+.doc{max-width:680px;margin:0 auto 24px;background:var(--paper);color:var(--ink);padding:16px;overflow-wrap:anywhere}
+h1{font:bold 14px Arial,sans-serif;text-align:center;margin:0 0 16px}
+.box{border:1px solid var(--line);margin-bottom:14px;padding:3px 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+.two>div{min-height:1.45em}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:10px}
+.split>div+div{border-left:1px solid var(--line);padding-left:6px}
+h2{font-size:14px;margin:8px 0}
+.kv{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:6px;margin:4px 0}
+.scroll{overflow-x:auto;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line)}
+th,td{border:1px solid var(--soft);padding:5px;text-align:left;vertical-align:middle}
+th{background:var(--head)}
+.n{text-align:right;white-space:nowrap}
+@media (max-width:520px){.split{grid-template-columns:1fr}.split>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+@media print{body{background:#fff;padding:0}.bar{display:none}.doc{max-width:none;padding:0}.box,tr{break-inside:avoid}.doc+.doc{break-before:page}}
+</style>
+</head>
+<body>
+<div class="bar">
+<label for="f">Chọn một hoặc nhiều file XML tờ khai (hoặc kéo thả vào trang): </label>
+<input type="file" id="f" multiple accept=".xml,text/xml">
+<div id="msg" role="status"></div>
+</div>
+<main id="docs"></main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const node=(el,path)=>path.split('/').reduce((e,t)=>e&&[...e.children].find(c=>c.localName===t),el);
+const get=(el,path)=>esc((node(el,path)?.textContent||'').trim());
+const num=s=>{if(s===''||isNaN(s))return s;const r=Number(s).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});return Number(s)===0?',00':r};
+const f=(label,v='')=>`<div><b>${label}:</b> ${v}</div>`;
+const list=(a)=>a.map((v,i)=>`<div><b>${i+1}</b>${i<a.length?' ':''}${v}</div>`).join('');
+
+function importView(x){
+  const g=p=>get(x,p), five=p=>[1,2,3,4,5].map(i=>g(p+i));
+  const status=g('TRANG_THAI_TK')==='0'?'Tờ khai không huỷ':g('TRANG_THAI_TK');
+  const row=(a,b)=>`<div>${a}</div><div>${b||''}</div>`;
+  const l=(k,v)=>`<b>${k}:</b> ${v}`;
+  const general=[
+    [l('Số tờ khai',g('SO_TK')),l('Số tờ khai đầu tiên',g('SO_TK_DAU_TIEN'))],
+    [l('Số tờ khai tạm nhập tái xuất tương ứng',g('SO_TK_TNTX'))],
+    [l('Mã phân loại kiểm tra',g('MA_PHAN_LOAI_KT')),l('Mã loại hình',g('MA_LH'))],
+    [l('Tên cơ quan Hải quan tiếp nhận tờ khai',g('TEN_HQ'))],
+    [l('Ngày đăng ký',g('NGAY_DK')),l('Ngày thay đổi kiểm tra',g('NGAY_THAY_DOI_KT'))],
+    [l('Ngày thông quan',g('NGAY_THONG_QUAN')),l('Thời hạn tái nhập/ tái xuất',g('THOI_HAN_TAI_NHAP_TAI_XUAT'))],
+    [l('Ngày thay đổi đăng ký',g('NGAY_THAY_DOI_DK')),l('Ngày hoàn thành kiểm tra',g('NGAY_HOAN_THANH_KT'))],
+    [l('Trạng thái TK',status)],
+    [l('Ngày huỷ',g('NGAY_HUY')),l('Ngày hàng hóa qua KVGS',g('NGAY_HH_QUA_KVGS'))]
+  ];
+  // Một vận đơn ở ô 1; phương tiện và địa điểm theo mẫu
+  const place=(k,code,name)=>`<div class="kv"><b>${k}:</b><span>${code}</span><span>${name}</span></div>`;
+  const goods=[...(node(x,'TT_HANG')?.children||[])].filter(e=>e.localName==='HANG').map(h=>{
+    const t=p=>get(h,p);
+    return `<div class="scroll"><table><tr><th colspan="3">Thông tin hàng hóa</th></tr><tr><th>Mã hàng</th><th>Tên hàng</th><th>Nước nhập khẩu</th></tr><tr><td>${t('MA_HANG')}</td><td>${t('TEN_HANG')}</td><td>${t('NUOC_NHAP_KHAU')}</td></tr></table></div>
+<div class="scroll"><table><tr><th colspan="3">Thuế nhập khẩu</th></tr><tr><th>Trị giá tính thuế</th><th>Tiền thuế</th><th>Số tiền miễn giảm</th></tr><tr>${['TRI_GIA_TINH_THUE','TIEN_THUE','SO_TIEN_MIEN_GIAM'].map(k=>`<td class="n">${num(t('THUE_NHAP_KHAU/'+k))}</td>`).join('')}</tr></table></div>
+<div class="scroll"><table><tr><th colspan="4">Thuế giá trị gia tăng</th></tr><tr><th>Loại thuế</th><th>Trị giá tính thuế</th><th>Tiền thuế</th><th>Số tiền miễn giảm</th></tr><tr><td>${t('THUE_GTGT/LOAI_THUE')}</td>${['TRI_GIA_TINH_THUE','TIEN_THUE','SO_TIEN_MIEN_GIAM'].map(k=>`<td class="n">${num(t('THUE_GTGT/'+k))}</td>`).join('')}</tr></table></div>`}).join('');
+
+  return `<h1>TỜ KHAI HÀNG HÓA NHẬP KHẨU (THÔNG QUAN)</h1>
+<div class="box two">${general.map(r=>row(...r)).join('')}</div>
+<div class="box">${f('Nguồn lấy',g('NGUON_LAY'))}${f('Thời gian lấy dữ liệu',g('THOI_GIAN_LAY_DU_LIEU'))}${f('Loại tờ khai',g('LOAI_TK'))}</div>
+<div class="box"><h2>Người nhập khẩu</h2>${f('Mã',g('NGUOI_NHAP_KHAU/MA_SO_THUE'))}${f('Tên',g('NGUOI_NHAP_KHAU/TEN'))}${f('Địa chỉ',g('NGUOI_NHAP_KHAU/DIA_CHI_1'))}<div><b>Người ủy thác xuất nhập khẩu</b></div>${f('Mã',g('NGUOI_UY_THAC_XNK/MA_SO_THUE'))}${f('Tên',g('NGUOI_UY_THAC_XNK/TEN'))}</div>
+<div class="box"><h2>Người xuất khẩu</h2>${f('Mã',g('NGUOI_XUAT_KHAU/MA'))}${f('Tên',g('NGUOI_XUAT_KHAU/TEN'))}${f('Mã nước',g('NGUOI_XUAT_KHAU/MA_NUOC'))}<div><b>Địa chỉ</b></div>${[1,2,3,4].map(i=>f(i,g('NGUOI_XUAT_KHAU/DIA_CHI_'+i))).join('')}${f('Người ủy thác xuất khẩu',g('NGUOI_UY_THAC_XK/TEN'))}</div>
+<div class="box"><h2>Đại lý hải quan</h2><div class="two">${f('Tên đại lý Hải Quan',g('TEN_DAI_LY_HQ'))}${f('Mã đại lý Hải Quan',g('MA_DAI_LY_HQ'))}</div></div>
+<div class="box split"><div><b>Giấy phép xuất nhập khẩu</b>${list(five('GIAY_PHEP_'))}</div><div>${f('Số hóa đơn',g('SO_HOA_DON'))}${f('Ngày phát hành',g('NGAY_PHAT_HANH'))}${f('Phương thức thanh toán',g('PHUONG_THUC_THANH_TOAN'))}${f('Tổng trị giá hóa đơn',num(g('TONG_TRI_GIA_HOA_DON')))}${f('Tổng trị giá tính thuế',num(g('TONG_TRI_GIA_TINH_THUE')))}${f('Nguyên tệ Tổng trị giá hóa đơn',g('NGUYEN_TE_TONG_TRI_GIA_HOA_DON'))}</div></div>
+<div class="box split"><div><b>Số vận đơn:</b>${list(five('SO_VAN_DON_'))}${f('Số lượng',num(g('SO_LUONG')))}${f('Tổng trọng lượng hàng (Gross)',num(g('TONG_TRONG_LUONG')))}${f('Đơn vị tổng trọng lượng',g('DVT_TONG_TRONG_LUONG'))}</div>
+<div>${[['Địa điểm lưu kho','DIA_DIEM_LUU_KHO'],['Địa điểm dỡ hàng','DIA_DIEM_DO_HANG'],['Địa điểm xếp hàng','DIA_DIEM_XEP_HANG'],['Phương tiện vận chuyển','PHUONG_TIEN_VC']].map(([k,t])=>place(k,g('MA_'+t),g('TEN_'+t))).join('')}${place('Ngày hàng đến',g('NGAY_HANG_DEN'),'')}${place('Ngày được phép nhập kho đầu tiên',g('NGAY_DUOC_PHEP_NHAP_KHO'),'')}</div></div>${goods}`;
+}
+
+function exportView(x){
+  const g=p=>get(x,p), five=p=>[1,2,3,4,5].map(i=>g(p+i));
+  const status=g('TRANG_THAI_TK')==='0'?'Tờ khai không huỷ':g('TRANG_THAI_TK');
+  const l=(k,v)=>`<div><b>${k}:</b> ${v}</div>`;
+  const general=[
+    ['Số tờ khai','SO_TK','Số tờ khai đầu tiên','SO_TK_DAU_TIEN'],
+    ['Số tờ khai tạm nhập tái xuất tương ứng','SO_TK_TNTX','Ngày thông quan','NGAY_THONG_QUAN'],
+    ['Mã phân loại kiểm tra','MA_PHAN_LOAI_KT','Mã loại hình','MA_LH'],
+    ['Tên cơ quan Hải Quan tiếp nhận tờ khai','TEN_HQ','Ngày hoàn thành kiểm tra','NGAY_HOAN_THANH_KT'],
+    ['Ngày đăng ký','NGAY_DK','Ngày thay đổi kiểm tra','NGAY_THAY_DOI_KT'],
+    ['Thời hạn nhập/ tái xuất','THOI_HAN_TAI_NHAP_TAI_XUAT','Ngày hàng hóa qua KVGS','NGAY_HH_QUA_KVGS'],
+    ['Thuế GTGT','THUE_GTGT','Ngày thay đổi đăng ký','NGAY_THAY_DOI_DK']
+  ].map(([a,b,c,d])=>l(a,g(b))+l(c,g(d))).join('')+l('Trạng thái TK',status)+'<div></div>'+l('Ngày huỷ',g('NGAY_HUY'));
+  const party=(tag)=>f('Mã',g(tag+'/MA_SO_THUE'))+f('Tên',g(tag+'/TEN'));
+  const place=(k,code,name)=>`<div class="kv"><b>${k}:</b><span>${code}</span><span>${name}</span></div>`;
+  const hang=[...(node(x,'TT_HANG')?.children||[])].filter(e=>e.localName==='HANG');
+  const rows=fn=>hang.map(h=>`<tr>${fn(p=>get(h,p))}</tr>`).join('');
+  return `<h1>TỜ KHAI HÀNG HÓA XUẤT KHẨU (THÔNG QUAN)</h1>
+<div class="box two">${general}</div>
+<div class="box">${f('Nguồn lấy',g('NGUON_LAY'))}${f('Thời gian lấy dữ liệu',g('THOI_GIAN_LAY_DU_LIEU'))}${f('Loại tờ khai',g('LOAI_TK'))}</div>
+<div class="box"><h2>Người xuất khẩu:</h2>${party('NGUOI_XUAT_KHAU')}${f('Địa chỉ',g('NGUOI_XUAT_KHAU/DIA_CHI_1'))}</div>
+<div class="box"><h2>Người ủy thác xuất nhập khẩu</h2>${party('NGUOI_UY_THAC_XNK')}</div>
+<div class="box"><h2>Người nhập khẩu</h2>${party('NGUOI_NHAP_KHAU')}${f('Mã bưu chính',g('NGUOI_NHAP_KHAU/MA_BUU_CHINH'))}<div><b>Địa chỉ</b></div>${[1,2,3,4].map(i=>f(i,g('NGUOI_NHAP_KHAU/DIA_CHI_'+i))).join('')}${f('Mã nước',g('NGUOI_NHAP_KHAU/MA_NUOC'))}</div>
+<div class="box"><h2>Đại lý hải quan</h2><div class="two">${f('Tên đại lý Hải Quan',g('TEN_DAI_LY_HQ'))}${f('Mã đại lý Hải Quan',g('MA_DAI_LY_HQ'))}</div></div>
+<div class="box split"><div><b>Số vận đơn:</b>${list(five('SO_VAN_DON_'))}${f('Số lượng',num(g('SO_LUONG')))}${f('Tổng trọng lượng hàng (Gross)',num(g('TONG_TRONG_LUONG')))}${f('Đơn vị tổng trọng lượng',g('DVT_TONG_TRONG_LUONG'))}</div>
+<div>${[['Địa điểm lưu kho','DIA_DIEM_LUU_KHO'],['Địa điểm nhận hàng cuối cùng','DIA_DIEM_NHAN_HANG_CUOI_CUNG'],['Địa điểm xếp hàng','DIA_DIEM_XEP_HANG'],['Phương tiện vận chuyển','PHUONG_TIEN_VC']].map(([k,t])=>place(k,g('MA_'+t),g('TEN_'+t))).join('')}</div></div>
+<div class="box split"><div><b>Giấy phép xuất khẩu</b>${list(five('GIAY_PHEP_'))}</div><div>${f('Số hóa đơn',g('SO_HOA_DON'))}${f('Ngày phát hành',g('NGAY_PHAT_HANH'))}${f('Phương thức thanh toán',g('PHUONG_THUC_THANH_TOAN'))}${f('Tổng trị giá hóa đơn',num(g('TONG_TRI_GIA_HOA_DON')))}${f('Tổng trị giá tính thuế',num(g('TONG_TRI_GIA_TINH_THUE')))}${f('Nguyên tệ Tổng trị giá hóa đơn',g('NGUYEN_TE_TONG_TRI_GIA_HOA_DON'))}</div></div>
+<div class="box"><b>Địa điểm xếp hàng lên xe chở hàng</b>${list(five('MA_DIA_DIEM_XEP_HANG_LEN_XE_CHO_HANG_'))}${f('Tên địa điểm xếp hàng lên xe',g('TEN_DIA_DIEM_XEP_HANG_LEN_XE_CHO_HANG'))}</div>
+<div class="scroll"><table><tr><th colspan="2">Thông tin hàng hóa</th></tr><tr><th>Mã hàng</th><th>Tên hàng</th></tr>${rows(t=>`<td>${t('MA_HANG')}</td><td>${t('TEN_HANG')}</td>`)}</table></div>
+<div class="scroll"><table><tr><th colspan="3">Thuế xuất khẩu</th></tr><tr><th>Trị giá tính thuế</th><th>Tiền thuế</th><th>Mã tiền tệ</th></tr>${rows(t=>`<td class="n">${num(t('THUE_XUAT_KHAU/TRI_GIA_TINH_THUE'))}</td><td class="n">${num(t('THUE_XUAT_KHAU/TIEN_THUE'))}</td><td>${t('THUE_XUAT_KHAU/MA_TIEN_TE')}</td>`)}</table></div>`;
+}
+
+const views={'1':importView,'2':exportView};
+let run=0;
+async function load(files){
+  if(!files.length)return;
+  const id=++run, pages=[], errors=[];
+  for(const file of files){
+    const xml=new DOMParser().parseFromString(await file.text(),'application/xml');
+    const x=xml.documentElement, val=t=>(node(x,t)?.textContent||'').trim();
+    if(xml.getElementsByTagName('parsererror').length||x.localName!=='TOKHAI_OBJ'){
+      errors.push(`${file.name}: không phải file XML tờ khai (thẻ gốc TOKHAI_OBJ).`);continue;
+    }
+    const view=views[val('LOAI_TK')];
+    if(!view){errors.push(`${file.name}: LOAI_TK = “${val('LOAI_TK')||'trống'}”, chỉ hỗ trợ 1 (nhập khẩu) và 2 (xuất khẩu).`);continue}
+    pages.push(`<article class="doc">${view(x)}</article>`);
+  }
+  if(id!==run)return;
+  $('docs').innerHTML=pages.join('');
+  $('msg').textContent=errors.join('\n');
+}
+$('f').onchange=e=>load([...e.target.files]);
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();load([...e.dataTransfer.files])});
+</script>
+</body>
+</html>
